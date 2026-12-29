@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.17"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -26,6 +26,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           academic_year: string
           created_at?: string
@@ -65,6 +66,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           class_id?: string | null
           created_at?: string
@@ -149,6 +151,7 @@ export type Database = {
           student_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date: string
@@ -197,6 +200,7 @@ export type Database = {
           teacher_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           awarded_on?: string
           created_at?: string
@@ -244,6 +248,7 @@ export type Database = {
           subject_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           class_id: string
           created_at?: string
@@ -288,6 +293,7 @@ export type Database = {
           subject: string | null
           teacher_id: string
         }
+        ComputedFields: never
         Insert: {
           class_id: string
           created_at?: string
@@ -330,6 +336,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           academic_year: string
           created_at?: string
@@ -354,6 +361,7 @@ export type Database = {
           id: number
           key: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: never
@@ -374,6 +382,7 @@ export type Database = {
           relationship: string
           student_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -417,6 +426,7 @@ export type Database = {
           preferred_language: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -450,6 +460,7 @@ export type Database = {
           token: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -482,6 +493,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           category?: string
@@ -522,7 +534,7 @@ export type Database = {
         Row: {
           created_at: string
           created_count: number
-          details: Json
+          details: NonNullable<Json>
           failed_count: number
           file_name: string | null
           id: string
@@ -532,10 +544,11 @@ export type Database = {
           updated_count: number
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_count?: number
-          details?: Json
+          details?: NonNullable<Json>
           failed_count?: number
           file_name?: string | null
           id?: string
@@ -548,7 +561,7 @@ export type Database = {
         Update: {
           created_at?: string
           created_count?: number
-          details?: Json
+          details?: NonNullable<Json>
           failed_count?: number
           file_name?: string | null
           id?: string
@@ -570,51 +583,52 @@ export type Database = {
       }
       students: {
         Row: {
-          class_id: string | null
-          created_at: string
-          mother_name: string | null
           address: string | null
+          class_id: string | null
           contact_number: string | null
+          created_at: string
           date_of_birth: string | null
           full_name: string
           gr_number: string
           height_cm: number | null
           id: string
           is_active: boolean
+          mother_name: string | null
           photo_path: string | null
           roll_number: string | null
           updated_at: string
           weight_kg: number | null
         }
+        ComputedFields: never
         Insert: {
-          class_id?: string | null
-          created_at?: string
-          mother_name?: string | null
           address?: string | null
+          class_id?: string | null
           contact_number?: string | null
+          created_at?: string
           date_of_birth?: string | null
           full_name: string
           gr_number: string
           height_cm?: number | null
           id?: string
           is_active?: boolean
+          mother_name?: string | null
           photo_path?: string | null
           roll_number?: string | null
           updated_at?: string
           weight_kg?: number | null
         }
         Update: {
-          class_id?: string | null
-          created_at?: string
-          mother_name?: string | null
           address?: string | null
+          class_id?: string | null
           contact_number?: string | null
+          created_at?: string
           date_of_birth?: string | null
           full_name?: string
           gr_number?: string
           height_cm?: number | null
           id?: string
           is_active?: boolean
+          mother_name?: string | null
           photo_path?: string | null
           roll_number?: string | null
           updated_at?: string
@@ -639,6 +653,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_order?: number
@@ -669,6 +684,7 @@ export type Database = {
           teacher_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           class_id?: string | null
           created_at?: string
@@ -719,33 +735,34 @@ export type Database = {
         Row: {
           created_at: string
           deleted_at: string | null
-          joining_date: string | null
           educational_qualification: string | null
           employee_code: string | null
           id: string
           is_active: boolean
+          joining_date: string | null
           profile_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deleted_at?: string | null
-          joining_date?: string | null
           educational_qualification?: string | null
           employee_code?: string | null
           id?: string
           is_active?: boolean
+          joining_date?: string | null
           profile_id: string
           updated_at?: string
         }
         Update: {
           created_at?: string
           deleted_at?: string | null
-          joining_date?: string | null
           educational_qualification?: string | null
           employee_code?: string | null
           id?: string
           is_active?: boolean
+          joining_date?: string | null
           profile_id?: string
           updated_at?: string
         }
@@ -765,6 +782,7 @@ export type Database = {
           update_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           read_at?: string
           update_id: string
@@ -792,6 +810,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -833,7 +852,7 @@ export type Database = {
           title: string
         }[]
       }
-      current_teacher_id: { Args: never; Returns: string }
+      current_teacher_id: { Args: Record<PropertyKey, never>; Returns: string }
       exam_is_published: { Args: { _exam_id: string }; Returns: boolean }
       get_student_character_points: {
         Args: { _student_id: string }
@@ -883,17 +902,17 @@ export type Database = {
         Returns: boolean
       }
       import_student_lookup: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           full_name: string
           gr_number: string
           id: string
         }[]
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_parent_of_student: { Args: { _student_id: string }; Returns: boolean }
       list_my_class_parents: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           class_label: string
           full_name: string
@@ -1050,4 +1069,3 @@ export const Constants = {
     },
   },
 } as const
-
